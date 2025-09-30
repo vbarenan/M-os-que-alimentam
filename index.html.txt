@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mãos que Alimentam</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { font-family: Arial, sans-serif; scroll-behavior: smooth; }
+    
+    /* Seções com imagem de fundo e overlay */
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      padding: 50px 20px;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px #000;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .donation-wrapper {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      border: none;
+      width: 150px;
+      text-align: center;
+    }
+
+    .donate-btn {
+      background-color: #ff5733;
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .donate-btn:hover {
+      background-color: #c0392b;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      padding: 10px;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    @media(max-width: 600px) {
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.5rem; }
+      p { font-size: 1rem; }
+      input[type="number"] { width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu de navegação -->
+  <nav>
+    <a href="#quem-ajudamos">Quem Ajudamos</a>
+    <a href="#porque">Por Que Ajudar</a>
+    <a href="#como-ajudar">Como Ajudar</a>
+    <a href="#doe">Doe Agora</a>
+  </nav>
+
+  <!-- Seção inicial -->
+  <section style="background: url('https://cdn.cmjornal.pt/images/2009-10/img_1500x1000uu2009-10-14-16-56-00-356569.jpg') center/cover no-repeat;">
+    <div class="content">
+      <h1>Mãos que Alimentam</h1>
+      <p>Ajude a levar alimento e esperança a crianças que enfrentam fome na África. Sua contribuição, mesmo que pequena, faz uma grande diferença.</p>
+      <a href="#doe" class="donate-btn">Doe Agora</a>
+    </div>
+  </section>
+
+  <!-- Quem ajudamos -->
+  <section id="quem-ajudamos" style="background-color: #222;">
+    <div class="content">
+      <h2>Quem vamos ajudar</h2>
+      <p>Nosso foco são crianças e famílias em regiões da África que enfrentam fome severa diariamente. Muitos vivem sem acesso a alimentos básicos, água potável e cuidados essenciais de saúde.</p>
+    </div>
+  </section>
+
+  <!-- Por que ajudar -->
+  <section id="porque" style="background-color: #333;">
+    <div class="content">
+      <h2>Por que ajudar</h2>
+      <p>A fome é uma realidade cruel que impede milhares de crianças de se desenvolverem plenamente. Cada doação ajuda a fornecer alimento, nutrição e esperança para um futuro melhor.</p>
+    </div>
+  </section>
+
+  <!-- Como ajudar -->
+  <section id="como-ajudar" style="background-color: #444;">
+    <div class="content">
+      <h2>Como você pode ajudar</h2>
+      <p>Você pode contribuir com qualquer valor, mesmo que seja 1 real. Toda ajuda conta e fará diferença direta na vida dessas crianças. Compartilhar a campanha com amigos e familiares também é uma forma de ajudar.</p>
+    </div>
+  </section>
+
+  <!-- Doação -->
+  <section id="doe" style="background-color: #555;">
+    <div class="content">
+      <h2>Faça sua doação</h2>
+      <p>Digite o valor que deseja doar e clique no botão abaixo. Assim que tivermos um gateway de pagamento ativo, você poderá finalizar sua contribuição com segurança.</p>
+      <div class="donation-wrapper">
+        <input type="number" id="amount" placeholder="Valor em R$" min="1">
+        <button class="donate-btn" onclick="donate()">Doe Agora</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function donate() {
+      const amount = document.getElementById('amount').value;
+      if(!amount || amount < 1){
+        alert('Por favor, insira um valor válido.');
+        return;
+      }
+      alert('Obrigado! Quando o gateway de pagamento estiver ativo, você poderá doar R$' + amount);
+    }
+  </script>
+</body>
+</html>
